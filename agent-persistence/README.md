@@ -58,14 +58,19 @@ const agent = await Agent.create({
   systemPrompt: 'You are a project management assistant.'
 });
 
-// Use the agent
+// Use the agent, then destroy it: destroy() closes the database pool
+// so the process can exit, and keeps the stored memories
 await agent.ask("Remember that our project deadline is March 15th");
+await agent.destroy();
 
-// Later, load the same agent by name
+// Later, load the same agent by name; its memories come back with it
 const loadedAgent = await Agent.findByName('ProjectAssistant');
 const response = await loadedAgent?.ask("What is our project deadline?");
 console.log(response); // Should remember March 15th
+await loadedAgent?.destroy();
 ```
+
+`index.ts` wraps each part in `try { ... } finally { await agent.destroy(); }`, so the agent is destroyed even when a call fails. Since `@astreus-ai/astreus` 0.6.4, `destroy()` keeps the agent's memories; delete them explicitly with `clearMemories()` or `clearAll()`.
 
 ## Persistence Benefits
 

@@ -41,7 +41,7 @@ npm run dev
 | [sub-agents-basic](./sub-agents-basic) | A coordinator that delegates to a researcher and a writer with `delegation: 'auto'` | OpenAI key |
 | [task-attachments](./task-attachments) | One task with code, image, JSON and Markdown attachments | OpenAI key |
 | [custom-plugins](./custom-plugins) | Define a tool with typed parameters, bundle it as a plugin and let the agent call it | OpenAI key |
-| [agent-persistence](./agent-persistence) | Create an agent with memory, then load it again with `Agent.findByName()` | OpenAI key |
+| [agent-persistence](./agent-persistence) | Create an agent with memory, destroy it, then load it again with `Agent.findByName()` and recall what it stored | OpenAI key |
 
 ### Advanced
 
@@ -56,7 +56,8 @@ npm run dev
 
 ## Notes
 
-- **Framework version.** Every example pins `@astreus-ai/astreus` 0.6.3 in its `package.json` and only uses model ids from that release's model catalog.
+- **Framework version.** Every example pins `@astreus-ai/astreus` 0.6.4 in its `package.json` and only uses model ids from that release's model catalog.
+- **Teardown.** Every example calls `agent.destroy()` on each agent it creates, in a `finally` block, so the process exits on its own when the example finishes or fails. Since 0.6.4, `destroy()` saves unsaved context and closes the database connection pool, and keeps the agent's stored memories; delete them explicitly with `clearMemories()` or `clearAll()`. Destroying a coordinator does not destroy its sub-agents, so destroy each one.
 - **Schedules.** The framework parses schedule strings and records them on graph nodes, but does not execute them. The `scheduled-workflows` nodes run in dependency order as soon as `graph.run()` is called, not at the scheduled times; trigger the script from cron or another scheduler to run it at a specific time.
 
 ## Related projects
@@ -80,7 +81,7 @@ Please do not report security vulnerabilities in public issues. Report them priv
 
 ## Contributing
 
-New examples and fixes are welcome. Keep each example self-contained, with its own `package.json`, `.env.example`, `tsconfig.json` and README, and add it to the table above.
+New examples and fixes are welcome. Keep each example self-contained, with its own `package.json`, `.env.example`, `tsconfig.json` and README, destroy every agent it creates, and add it to the table above.
 
 1. Fork the repository and create a branch from `main`.
 2. Make your change, run `npm run typecheck`, and run the example to check that it works.
