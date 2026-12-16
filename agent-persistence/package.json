@@ -8,11 +8,12 @@
   "scripts": {
     "start": "ts-node index.ts",
     "dev": "ts-node index.ts",
+    "typecheck": "tsc --noEmit",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": ["ai", "agent", "persistence", "database", "astreus"],
   "dependencies": {
-    "@astreus-ai/astreus": "0.5.24",
+    "@astreus-ai/astreus": "0.6.3",
     "dotenv": "17.2.1"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 import { config } from 'dotenv';
-import { Agent, ToolDefinition, Plugin } from '@astreus-ai/astreus';
+import { Agent, ToolDefinition, PluginDefinition } from '@astreus-ai/astreus';
 
 // Load environment variables
 config();
@@ -47,7 +47,7 @@ async function main() {
   };
 
   // Create plugin
-  const weatherPlugin: Plugin = {
+  const weatherPlugin: PluginDefinition = {
     name: 'weather-plugin',
     version: '1.0.0',
     description: 'Weather information tools',

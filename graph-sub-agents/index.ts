@@ -23,7 +23,7 @@ async function main() {
 
   const writer = await Agent.create({
     name: 'ContentWriter',
-    model: 'claude-3-5-sonnet-20241022',
+    model: 'claude-sonnet-5',
     systemPrompt: 'You create compelling, well-structured content.',
     vision: true
   });

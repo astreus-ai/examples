@@ -16,7 +16,7 @@ async function main() {
 
   const creativeWriter = await Agent.create({
     name: 'CreativeWriter',
-    model: 'claude-3-5-sonnet-20241022',  // Excellent for creative writing
+    model: 'claude-sonnet-5',  // Excellent for creative writing
     systemPrompt: 'You are a creative copywriter who crafts compelling narratives.',
     vision: true
   });
