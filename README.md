@@ -20,7 +20,7 @@ cp .env.example .env   # then add your API keys
 npm run dev
 ```
 
-`npm run dev` (or `npm start`) runs `index.ts` with `ts-node`. Each example loads its `.env` with `dotenv` and stores its data in a local SQLite file, `astreus.db`, unless you change `DB_URL`. Every folder has its own README with a walkthrough of the code.
+`npm run dev` (or `npm start`) runs `index.ts` with `ts-node`, and `npm run typecheck` checks it with `tsc --noEmit`. Each example loads its `.env` with `dotenv` and stores its data in a local SQLite file, `astreus.db`, unless you change `DB_URL`. Every folder has its own README with a walkthrough of the code.
 
 ## Examples
 
@@ -50,14 +50,14 @@ npm run dev
 | [complex-workflows](./complex-workflows) | A graph pipeline where a researcher agent and a writer agent each run one step | OpenAI key |
 | [graph-sub-agents](./graph-sub-agents) | A sub-agent-aware graph whose tasks are delegated to specialist agents, with `maxConcurrency: 2` | OpenAI and Anthropic keys |
 | [sub-agents-advanced](./sub-agents-advanced) | A coordinator with three specialist sub-agents on different providers, run with sequential coordination | OpenAI and Anthropic keys |
-| [scheduled-workflows](./scheduled-workflows) | Graph task nodes with `after:` schedule strings chained by `dependsOn` (see the note below) | OpenAI key |
+| [scheduled-workflows](./scheduled-workflows) | Graph task nodes chained by `dependsOn`, with `after:` schedule strings validated by `parseScheduleString()` but not executed (see the note below) | OpenAI key |
 | [context-compression](./context-compression) | A 20-message conversation with `autoContextCompression` turned on | OpenAI key |
 | [mcp-integration](./mcp-integration) | Start the MCP filesystem server with `npx`, then read `info.txt` and write a summary file in a graph workflow | OpenAI key, network access for `npx` |
 
 ## Notes
 
-- **Framework versions.** Each example pins the `@astreus-ai/astreus` version it was written for in its `package.json` (0.5.24 for most, 0.5.25 for `mcp-integration` and 0.5.37 for `custom-plugins`). Newer releases may need small code changes; for example, the `claude-3-5-sonnet-20241022` model used in `graph-sub-agents` and `sub-agents-advanced` is not in the 0.6 model catalog.
-- **Schedules.** The framework parses schedule strings but does not execute them, so the `scheduled-workflows` nodes run in dependency order as soon as `graph.run()` is called, not at the scheduled times.
+- **Framework version.** Every example pins `@astreus-ai/astreus` 0.6.3 in its `package.json` and only uses model ids from that release's model catalog.
+- **Schedules.** The framework parses schedule strings and records them on graph nodes, but does not execute them. The `scheduled-workflows` nodes run in dependency order as soon as `graph.run()` is called, not at the scheduled times; trigger the script from cron or another scheduler to run it at a specific time.
 
 ## Related projects
 
@@ -74,12 +74,16 @@ Documentation: [astreus.org/docs](https://astreus.org/docs), including an [examp
 - Questions and ideas: [GitHub Discussions](https://github.com/astreus-ai/examples/discussions)
 - Problems with an example: [GitHub Issues](https://github.com/astreus-ai/examples/issues)
 
+## Security
+
+Please do not report security vulnerabilities in public issues. Report them privately through [GitHub private vulnerability reporting](https://github.com/astreus-ai/examples/security/advisories/new).
+
 ## Contributing
 
 New examples and fixes are welcome. Keep each example self-contained, with its own `package.json`, `.env.example`, `tsconfig.json` and README, and add it to the table above.
 
 1. Fork the repository and create a branch from `main`.
-2. Make your change and run the example to check that it works.
+2. Make your change, run `npm run typecheck`, and run the example to check that it works.
 3. Open a pull request that explains what changed and why.
 
 ## License
