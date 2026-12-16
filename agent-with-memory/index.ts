@@ -12,13 +12,18 @@ async function main() {
     systemPrompt: 'You remember our conversation history.'
   });
 
-  // First conversation
-  const response1 = await agent.ask("My name is John and I like TypeScript");
-  console.log(response1);
+  try {
+    // First conversation
+    const response1 = await agent.ask("My name is John and I like TypeScript");
+    console.log(response1);
 
-  // Later conversation - agent remembers
-  const response2 = await agent.ask("What's my name and what do I like?");
-  console.log(response2); // Should remember John and TypeScript
+    // Later conversation - agent remembers
+    const response2 = await agent.ask("What's my name and what do I like?");
+    console.log(response2); // Should remember John and TypeScript
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);

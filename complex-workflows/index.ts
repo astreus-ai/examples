@@ -5,46 +5,59 @@ import { Agent, Graph } from '@astreus-ai/astreus';
 config();
 
 async function main() {
-  // Create specialized agents
-  const researcher = await Agent.create({
-    name: 'Researcher',
-    model: 'gpt-4o',
-    systemPrompt: 'You research topics thoroughly.'
-  });
+  // Keep every agent created below, so all of them are destroyed at the end
+  const agents: Agent[] = [];
 
-  const writer = await Agent.create({
-    name: 'Writer', 
-    model: 'gpt-4o',
-    systemPrompt: 'You create engaging content.'
-  });
+  try {
+    // Create specialized agents
+    const researcher = await Agent.create({
+      name: 'Researcher',
+      model: 'gpt-4o',
+      systemPrompt: 'You research topics thoroughly.'
+    });
+    agents.push(researcher);
 
-  // Create workflow pipeline
-  const pipeline = new Graph({
-    name: 'content-pipeline'
-  }, researcher);
+    const writer = await Agent.create({
+      name: 'Writer',
+      model: 'gpt-4o',
+      systemPrompt: 'You create engaging content.'
+    });
+    agents.push(writer);
 
-  // Define workflow steps
-  const research = pipeline.addTaskNode({
-    prompt: 'Research AI trends in 2024',
-    agentId: researcher.id
-  });
+    // Create workflow pipeline
+    const pipeline = new Graph({
+      name: 'content-pipeline'
+    }, researcher);
 
-  const article = pipeline.addTaskNode({
-    prompt: 'Write an article based on the research',
-    agentId: writer.id,
-    dependencies: [research]
-  });
+    // Define workflow steps
+    const research = pipeline.addTaskNode({
+      prompt: 'Research AI trends in 2024',
+      agentId: researcher.id
+    });
 
-  // Execute the workflow
-  const results = await pipeline.run();
-  
-  // Parse the result and extract the response
-  if (results.success && results.results[article]) {
-    const articleResult = JSON.parse(results.results[article] as string);
-    console.log('Article completed:', articleResult.response);
-  } else {
-    console.log('Workflow failed or no article available');
-    console.log('Errors:', results.errors);
+    const article = pipeline.addTaskNode({
+      prompt: 'Write an article based on the research',
+      agentId: writer.id,
+      dependencies: [research]
+    });
+
+    // Execute the workflow
+    const results = await pipeline.run();
+
+    // Parse the result and extract the response
+    if (results.success && results.results[article]) {
+      const articleResult = JSON.parse(results.results[article] as string);
+      console.log('Article completed:', articleResult.response);
+    } else {
+      console.log('Workflow failed or no article available');
+      console.log('Errors:', results.errors);
+    }
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept.
+    // Destroy in reverse creation order; a failed destroy does not skip the others.
+    for (const agent of agents.reverse()) {
+      await agent.destroy().catch((error: unknown) => console.error('Failed to destroy agent:', error));
+    }
   }
 }
 

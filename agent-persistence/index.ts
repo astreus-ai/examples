@@ -13,14 +13,28 @@ async function main() {
     systemPrompt: 'You are a project management assistant.'
   });
 
-  // Use the agent
-  await agent.ask("Remember that our project deadline is March 15th");
-  console.log('Agent created and information stored');
+  try {
+    // Use the agent
+    await agent.ask("Remember that our project deadline is March 15th");
+    console.log('Agent created and information stored');
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 
-  // Later, load the same agent by name
+  // Later, load the same agent by name. Its memories were saved to the database,
+  // so they survive destroy() and come back with the loaded agent.
   const loadedAgent = await Agent.findByName('ProjectAssistant');
-  const response = await loadedAgent?.ask("What is our project deadline?");
-  console.log('Loaded agent response:', response); // Should remember March 15th
+  if (!loadedAgent) {
+    throw new Error('ProjectAssistant was not found in the database');
+  }
+
+  try {
+    const response = await loadedAgent.ask("What is our project deadline?");
+    console.log('Loaded agent response:', response); // Should remember March 15th
+  } finally {
+    await loadedAgent.destroy();
+  }
 }
 
 main().catch(console.error);

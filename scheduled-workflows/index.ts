@@ -49,56 +49,61 @@ async function main() {
     systemPrompt: 'You are a content creation specialist.'
   });
 
-  const graph = new Graph({
-    name: 'Content Pipeline',
-    description: 'Content pipeline whose steps run in dependency order',
-    maxConcurrency: 2
-  }, agent);
+  try {
+    const graph = new Graph({
+      name: 'Content Pipeline',
+      description: 'Content pipeline whose steps run in dependency order',
+      maxConcurrency: 2
+    }, agent);
 
-  // dependsOn takes node names, so each step waits for the one before it
-  for (const step of steps) {
-    graph.addTaskNode({
-      name: step.name,
-      prompt: step.prompt,
-      schedule: step.schedule,
-      dependsOn: step.dependsOn
-    });
-  }
-
-  console.log('Running the content pipeline in dependency order:');
-  for (const step of steps) {
-    console.log(`- ${step.name} (schedule "${step.schedule}" is recorded, not waited for)`);
-  }
-  console.log();
-
-  // Run the graph and get results
-  const result = await graph.run();
-
-  // Display execution results
-  console.log('\n=== Workflow Execution Results ===');
-  console.log('Success:', result.success);
-  console.log(`Completed: ${result.completedNodes} tasks`);
-  console.log(`Failed: ${result.failedNodes} tasks`);
-  console.log(`Duration: ${result.duration}ms`);
-
-  // Display each task result
-  if (result.results) {
-    console.log('\n=== Task Results ===');
-    for (const [nodeId, nodeResult] of Object.entries(result.results)) {
-      console.log(`\n[${nodeId}]:`);
-      console.log(nodeResult);
+    // dependsOn takes node names, so each step waits for the one before it
+    for (const step of steps) {
+      graph.addTaskNode({
+        name: step.name,
+        prompt: step.prompt,
+        schedule: step.schedule,
+        dependsOn: step.dependsOn
+      });
     }
-  }
 
-  // Check for errors
-  if (result.errors && Object.keys(result.errors).length > 0) {
-    console.log('\n=== Errors ===');
-    for (const [nodeId, error] of Object.entries(result.errors)) {
-      console.log(`[${nodeId}]: ${error}`);
+    console.log('Running the content pipeline in dependency order:');
+    for (const step of steps) {
+      console.log(`- ${step.name} (schedule "${step.schedule}" is recorded, not waited for)`);
     }
-  }
+    console.log();
 
-  console.log('\nContent pipeline finished.');
+    // Run the graph and get results
+    const result = await graph.run();
+
+    // Display execution results
+    console.log('\n=== Workflow Execution Results ===');
+    console.log('Success:', result.success);
+    console.log(`Completed: ${result.completedNodes} tasks`);
+    console.log(`Failed: ${result.failedNodes} tasks`);
+    console.log(`Duration: ${result.duration}ms`);
+
+    // Display each task result
+    if (result.results) {
+      console.log('\n=== Task Results ===');
+      for (const [nodeId, nodeResult] of Object.entries(result.results)) {
+        console.log(`\n[${nodeId}]:`);
+        console.log(nodeResult);
+      }
+    }
+
+    // Check for errors
+    if (result.errors && Object.keys(result.errors).length > 0) {
+      console.log('\n=== Errors ===');
+      for (const [nodeId, error] of Object.entries(result.errors)) {
+        console.log(`[${nodeId}]: ${error}`);
+      }
+    }
+
+    console.log('\nContent pipeline finished.');
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);

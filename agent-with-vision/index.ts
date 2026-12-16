@@ -13,15 +13,20 @@ async function main() {
     systemPrompt: 'You can analyze and describe images in detail.'
   });
 
-  // Analyze an image
-  const result = await agent.ask("Analyze this image and describe what you see", {
-    attachments: [{
-      type: 'image',
-      path: './image.jpg'
-    }]
-  });
+  try {
+    // Analyze an image
+    const result = await agent.ask("Analyze this image and describe what you see", {
+      attachments: [{
+        type: 'image',
+        path: './image.jpg'
+      }]
+    });
 
-  console.log(result); // Detailed image analysis
+    console.log(result); // Detailed image analysis
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);

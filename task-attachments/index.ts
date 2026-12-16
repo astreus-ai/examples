@@ -12,44 +12,49 @@ async function main() {
     vision: true // Enable vision for images
   });
 
-  // Code review task with multiple file types
-  const reviewTask = await agent.createTask({
-    prompt: `Perform a comprehensive analysis:
+  try {
+    // Code review task with multiple file types
+    const reviewTask = await agent.createTask({
+      prompt: `Perform a comprehensive analysis:
       1. Review the code for security issues
       2. Check the design mockup for usability
       3. Verify dependencies are up to date
       4. Review documentation completeness`,
-    attachments: [
-      { 
-        type: 'code', 
-        path: './src/auth/login.ts', 
-        name: 'Login Controller',
-        language: 'typescript' 
-      },
-      { 
-        type: 'image', 
-        path: './designs/login-ui.png', 
-        name: 'Login UI Mockup' 
-      },
-      { 
-        type: 'json', 
-        path: './package.json', 
-        name: 'Dependencies' 
-      },
-      { 
-        type: 'markdown', 
-        path: './docs/api.md', 
-        name: 'API Documentation' 
+      attachments: [
+        {
+          type: 'code',
+          path: './src/auth/login.ts',
+          name: 'Login Controller',
+          language: 'typescript'
+        },
+        {
+          type: 'image',
+          path: './designs/login-ui.png',
+          name: 'Login UI Mockup'
+        },
+        {
+          type: 'json',
+          path: './package.json',
+          name: 'Dependencies'
+        },
+        {
+          type: 'markdown',
+          path: './docs/api.md',
+          name: 'API Documentation'
+        }
+      ],
+      metadata: {
+        type: 'comprehensive-review',
+        priority: 'high'
       }
-    ],
-    metadata: {
-      type: 'comprehensive-review',
-      priority: 'high'
-    }
-  });
+    });
 
-  const result = await agent.executeTask(reviewTask.id);
-  console.log('Analysis complete:', result.response);
+    const result = await agent.executeTask(reviewTask.id);
+    console.log('Analysis complete:', result.response);
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);

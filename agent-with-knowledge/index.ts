@@ -13,16 +13,21 @@ async function main() {
     knowledge: true,
     systemPrompt: 'You can search and retrieve information from scientific knowledge bases about the cosmos and universe.'
   });
-  
-  // Add knowledge from scientific book about the sun and cosmos
-  await agent.addKnowledgeFromFile(
-    './data/The Sun\'s Light and Heat.pdf',
-    { category: 'solar-physics', version: '1.0' }
-  );
-  
-  // Agent automatically uses knowledge in conversations
-  const response = await agent.ask("What is Correction for Atmospheric Absorption? Explain.");
-  console.log(response); // Uses knowledge base automatically
+
+  try {
+    // Add knowledge from scientific book about the sun and cosmos
+    await agent.addKnowledgeFromFile(
+      './data/The Sun\'s Light and Heat.pdf',
+      { category: 'solar-physics', version: '1.0' }
+    );
+
+    // Agent automatically uses knowledge in conversations
+    const response = await agent.ask("What is Correction for Atmospheric Absorption? Explain.");
+    console.log(response); // Uses knowledge base automatically
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);

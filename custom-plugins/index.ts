@@ -32,7 +32,7 @@ async function main() {
           conditions: 'sunny',
           location: params.location
         };
-        
+
         return {
           success: true,
           data: weather
@@ -60,11 +60,16 @@ async function main() {
     model: 'gpt-4o'
   });
 
-  await agent.registerPlugin(weatherPlugin);
+  try {
+    await agent.registerPlugin(weatherPlugin);
 
-  // Use the plugin in conversation
-  const response = await agent.ask("What's the weather like in Tokyo?");
-  console.log('Weather response:', response); // Agent automatically uses the weather tool
+    // Use the plugin in conversation
+    const response = await agent.ask("What's the weather like in Tokyo?");
+    console.log('Weather response:', response); // Agent automatically uses the weather tool
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);

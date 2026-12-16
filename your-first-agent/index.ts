@@ -11,13 +11,18 @@ async function main() {
     systemPrompt: 'You are a helpful assistant.'
   });
 
-  // Create and execute a task
-  const task = await agent.createTask({
-    prompt: "Hello, introduce yourself"
-  });
+  try {
+    // Create and execute a task
+    const task = await agent.createTask({
+      prompt: "Hello, introduce yourself"
+    });
 
-  const result = await agent.executeTask(task.id);
-  console.log(result.response);
+    const result = await agent.executeTask(task.id);
+    console.log(result.response);
+  } finally {
+    // destroy() closes the database pool so the process can exit; stored memories are kept
+    await agent.destroy();
+  }
 }
 
 main().catch(console.error);
