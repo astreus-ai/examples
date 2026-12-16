@@ -56,7 +56,7 @@ npm run dev
 
 ## Notes
 
-- **Framework version.** Every example pins `@astreus-ai/astreus` 0.6.4 in its `package.json` and only uses model ids from that release's model catalog.
+- **Framework version.** Every example pins `@astreus-ai/astreus` 0.6.5 in its `package.json` and only uses model ids from that release's model catalog.
 - **Teardown.** Every example calls `agent.destroy()` on each agent it creates, in a `finally` block, so the process exits on its own when the example finishes or fails. Since 0.6.4, `destroy()` saves unsaved context and closes the database connection pool, and keeps the agent's stored memories; delete them explicitly with `clearMemories()` or `clearAll()`. Destroying a coordinator does not destroy its sub-agents, so destroy each one.
 - **Schedules.** The framework parses schedule strings and records them on graph nodes, but does not execute them. The `scheduled-workflows` nodes run in dependency order as soon as `graph.run()` is called, not at the scheduled times; trigger the script from cron or another scheduler to run it at a specific time.
 
