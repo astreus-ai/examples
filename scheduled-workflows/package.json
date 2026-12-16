@@ -1,6 +1,6 @@
 {
   "name": "scheduled-workflows",
-  "description": "Build time-based automated workflows with simple schedule strings and dependency management",
+  "description": "Chain graph workflow steps with dependsOn and validate schedule strings",
   "version": "1.0.0",
   "author": "Berke (pzzaworks)",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["ai", "agent", "scheduling", "workflow", "automation", "cron", "astreus"],
+  "keywords": ["ai", "agent", "graph", "workflow", "scheduling", "astreus"],
   "dependencies": {
     "@astreus-ai/astreus": "0.6.3",
     "dotenv": "17.2.1"

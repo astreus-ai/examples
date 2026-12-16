@@ -1,13 +1,14 @@
 # Scheduled Workflows
 
-This project demonstrates how to build time-based automated workflows with simple schedule strings and dependency management using the Astreus AI framework.
+This project builds a four-step content pipeline as a graph workflow whose steps are chained with `dependsOn`, and shows how schedule strings such as `after:5s` are validated and attached to graph nodes using the Astreus AI framework.
+
+> **Schedules are not executed.** Astreus parses schedule strings and records them on graph nodes, but `graph.run()` does not wait for them. Every step runs as soon as the steps it depends on have finished, so the whole pipeline starts immediately. To run it at a specific time, trigger the script from cron, a job queue or another scheduler.
 
 ## Features
 
-- **Time-based Scheduling**: Schedule tasks with cron-like expressions
-- **Dependency Management**: Tasks can depend on completion of other scheduled tasks
-- **Automated Workflows**: Set up and forget automated processes
-- **Pipeline Orchestration**: Complex multi-step scheduled workflows
+- **Dependency Management**: Each step waits for the step it depends on, referenced by node name in `dependsOn`
+- **Schedule Validation**: Schedule strings are checked with `parseScheduleString()` before any model call
+- **Pipeline Orchestration**: Research, writing, SEO and publishing steps run as one graph
 
 ## Installation
 
@@ -31,7 +32,7 @@ npm run dev
 
 ## Code Explanation
 
-The example creates a daily content pipeline that automatically researches topics, creates content, optimizes for SEO, and schedules publishing - all on automated schedules.
+The example defines four steps (research, content creation, SEO optimization and publishing), validates each step's schedule string with `parseScheduleString()`, and adds the steps to a graph with `addTaskNode()`. Each step names the previous one in `dependsOn`, so `graph.run()` executes them in that order and prints every step's result. The `schedule` values stay on the nodes as information for an external scheduler; they do not delay execution.
 
 ## Environment Variables
 
