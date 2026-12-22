@@ -127,6 +127,6 @@ You can extend this persistence system with:
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Agent Features](https://astreus.org/docs/framework/agent)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Agent Features](https://astreus.pzza.works/docs/framework/agent)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

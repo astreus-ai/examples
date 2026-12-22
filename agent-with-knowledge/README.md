@@ -148,6 +148,6 @@ You can extend this knowledge agent with:
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Knowledge Features](https://astreus.org/docs/framework/knowledge)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Knowledge Features](https://astreus.pzza.works/docs/framework/knowledge)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

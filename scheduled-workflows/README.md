@@ -44,6 +44,6 @@ NODE_ENV=development
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Scheduler Features](https://astreus.org/docs/framework/scheduler)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Scheduler Features](https://astreus.pzza.works/docs/framework/scheduler)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

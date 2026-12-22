@@ -51,6 +51,6 @@ DB_URL=sqlite://./astreus.db
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Task Features](https://astreus.org/docs/framework/task)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Task Features](https://astreus.pzza.works/docs/framework/task)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

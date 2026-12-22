@@ -68,7 +68,7 @@ npm run dev
 | [astreus-cli](https://github.com/astreus-ai/astreus-cli) | Interactive terminal chat, published as [`@astreus-ai/astreus-cli`](https://www.npmjs.com/package/@astreus-ai/astreus-cli) |
 | [create-astreus-agent](https://github.com/astreus-ai/create-astreus-agent) | Project scaffolder, published as [`@astreus-ai/create-astreus-agent`](https://www.npmjs.com/package/@astreus-ai/create-astreus-agent) |
 
-Documentation: [astreus.org/docs](https://astreus.org/docs), including an [examples guide](https://astreus.org/docs/examples).
+Documentation: [astreus.pzza.works/docs](https://astreus.pzza.works/docs), including an [examples guide](https://astreus.pzza.works/docs/examples).
 
 ## Community
 

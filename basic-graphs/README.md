@@ -132,6 +132,6 @@ You can extend this basic graph with:
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Graph Features](https://astreus.org/docs/framework/graph)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Graph Features](https://astreus.pzza.works/docs/framework/graph)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

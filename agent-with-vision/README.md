@@ -128,6 +128,6 @@ You can extend this vision agent with:
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Vision Features](https://astreus.org/docs/framework/vision)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Vision Features](https://astreus.pzza.works/docs/framework/vision)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

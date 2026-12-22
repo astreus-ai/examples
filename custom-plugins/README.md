@@ -73,6 +73,6 @@ DB_URL=sqlite://./astreus.db
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Plugin Features](https://astreus.org/docs/framework/plugin)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Plugin Features](https://astreus.pzza.works/docs/framework/plugin)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

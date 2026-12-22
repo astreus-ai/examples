@@ -70,5 +70,5 @@ You can extend this basic example with:
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

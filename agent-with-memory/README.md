@@ -114,6 +114,6 @@ You can extend this memory agent with:
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Memory Features](https://astreus.org/docs/framework/memory)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Memory Features](https://astreus.pzza.works/docs/framework/memory)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

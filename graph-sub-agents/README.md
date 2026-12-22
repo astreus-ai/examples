@@ -43,7 +43,7 @@ DB_URL=sqlite://./astreus.db
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [Graph Features](https://astreus.org/docs/framework/graph)
-- [Sub-Agent Features](https://astreus.org/docs/framework/sub-agents)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [Graph Features](https://astreus.pzza.works/docs/framework/graph)
+- [Sub-Agent Features](https://astreus.pzza.works/docs/framework/sub-agents)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)

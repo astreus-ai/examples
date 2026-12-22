@@ -76,6 +76,6 @@ OPENAI_API_KEY=sk-your-openai-api-key-here
 
 ## More Information
 
-- [Astreus AI Documentation](https://astreus.org/docs)
-- [MCP Features](https://astreus.org/docs/framework/mcp)
+- [Astreus AI Documentation](https://astreus.pzza.works/docs)
+- [MCP Features](https://astreus.pzza.works/docs/framework/mcp)
 - [GitHub Repository](https://github.com/astreus-ai/astreus)
